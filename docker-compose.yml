@@ -1,0 +1,41 @@
+services:
+  backend:
+    build: ./formflow-backend
+    container_name: formflow-backend
+    restart: unless-stopped
+    environment:
+      - DB_USER=formflow_user
+      - DB_HOST=db
+      - DB_NAME=formflow_db
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_PORT=5432
+    ports:
+      - "5001:5001"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./formflow-frontend
+    container_name: formflow-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+      
+
+  db:
+      image: postgres:16
+      container_name: formflow-db
+      restart: unless-stopped
+      environment:
+        - POSTGRES_USER=formflow_user
+        - POSTGRES_PASSWORD=${DB_PASSWORD}
+        - POSTGRES_DB=formflow_db
+      ports:
+        - "5432:5432"
+      volumes:
+        - formflow_pgdata:/var/lib/postgresql/data
+volumes:
+    formflow_pgdata:
+      external: true
