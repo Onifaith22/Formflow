@@ -27,17 +27,17 @@ docker compose up --build
 
 **The application services are:**
 
-Technology Stack and Services
-Frontend
+*Technology Stack and Services*
 
+Frontend
 Technology: React, Vite, Nginx
 Port: 80
-Backend
 
+Backend
 Technology: Node.js, Express
 Port: 5001
-Database
 
+Database
 Technology: PostgreSQL
 Port: 5432
 
