@@ -12,14 +12,7 @@ FormFlow uses a three-tier architecture:
 The frontend communicates with the backend through API requests, while the backend connects to PostgreSQL to store and retrieve data.
 
 **Technology Stack**
-React
-Vite
-Node.js
-Express.js
-PostgreSQL
-Docker
-Docker Compose
-Nginx
+React, Vite, Node.js, Express.js, PostgreSQL, Docker, Docker Compose, Nginx
 
 **Running Locally with Docker Compose**
 
@@ -34,10 +27,19 @@ docker compose up --build
 
 **The application services are:**
 
-**Service**         **Technology**                  **Port**
-Frontend            React, Vite and Nginx               80
-Backend             Node.js and Express                 5001
-Database            PostgreSQL                          5432
+Technology Stack and Services
+Frontend
+
+Technology: React, Vite, Nginx
+Port: 80
+Backend
+
+Technology: Node.js, Express
+Port: 5001
+Database
+
+Technology: PostgreSQL
+Port: 5432
 
 The frontend is accessible at:
 
