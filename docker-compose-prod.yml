@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: onifaith22/formflow-frontend:v1.0.1
+    image: onifaith22/formflow-frontend:${IMAGE_TAG:-v1.0.1}
     container_name: formflow-frontend
     restart: unless-stopped
     ports:
@@ -9,7 +9,7 @@ services:
       - backend
 
   backend:
-    image: onifaith22/formflow-backend:v1.0.1
+    image: onifaith22/formflow-backend:${IMAGE_TAG:-v1.0.1}
     container_name: formflow-backend
     restart: unless-stopped
     expose:
